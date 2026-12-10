@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROTOGONOS — Коваш Олег · Из пустоты в форму</title>
+<meta name="description" content="PROTOGONOS — авторский интерактивный мир: четыре акта, живой скроллителлинг на HTML5 Canvas, кодекс формы и четыре грани мастерства.">
+<meta name="author" content="Коваш Олег">
+<meta name="theme-color" content="#F4F1EA">
+
+<!-- Знак мира: Энсо вписана прямо сюда — внешних файлов иконок нет. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4F1EA'/%3E%3Cpath d='M44 16 A20 20 0 1 0 50 30' fill='none' stroke='%23181818' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='18' r='3.4' fill='%238C2D23'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/scrolls-ui.css">
+</head>
+
+<body class="is-loading">
+
+<!-- Слой мира: картины, след туши, песчинки. -->
+<canvas id="world-canvas" role="img" aria-label="PROTOGONOS: четыре акта живых картин"></canvas>
+<canvas id="mote-canvas" aria-hidden="true"></canvas>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- Высота пути. Прокрутка нативная: работают колесо, стрелки, палец. -->
+<div id="scroll-track" aria-hidden="true"></div>
+
+<div id="stage">
+
+  <!-- ============ АКТ I. Титры, рассеивающиеся в тумане врат ============ -->
+  <header id="title-scene" class="scene">
+    <div class="title-frame">
+      <p class="supers" id="supers">Авторский мир</p>
+      <h1 id="title-word">PROTOGONOS</h1>
+      <p class="author" id="author">Коваш Олег</p>
+      <p class="motto" id="motto">Из пустоты — в форму. Из формы — в бесконечность</p>
+      <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="5" y="5" width="54" height="54" rx="7" fill="none" stroke="#8C2D23" stroke-width="2.4"/>
+        <path d="M20 44 A14 14 0 1 1 44 26" fill="none" stroke="#8C2D23" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M32 18 V46" fill="none" stroke="#8C2D23" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="41" cy="41" r="2.6" fill="#8C2D23"/>
+      </svg>
+    </div>
+    <button type="button" id="enter" data-interactive>
+      <span id="enter-label">Погрузиться в путь</span>
+      <i class="brush-line" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <!-- ============ АКТ II. Печать-узел и свиток Кодекса формы ============ -->
+  <button type="button" id="hot-codex" class="hot" data-interactive aria-expanded="false"
+          aria-controls="codex" aria-label="Открыть кодекс формы"></button>
+  <section id="codex" class="paper" aria-live="polite"></section>
+
+  <!-- ============ АКТ III. Узлы мастерства и общий свиток ============ -->
+  <div id="nodes"></div>
+  <section id="mastery" class="paper" aria-live="polite"></section>
+
+  <!-- ============ АКТ IV. Свиток-портал связи ============ -->
+  <section id="final" class="paper" aria-live="polite"></section>
+
+  <!-- Нити пути: подпись акта и шкала из четырёх точек. -->
+  <div id="act-caption" aria-hidden="true"></div>
+  <nav id="rail" aria-label="Акты пути"></nav>
+
+</div>
+
+<!-- Курсор-капля туши. -->
+<div id="cursor" aria-hidden="true"><i class="cur-drop"></i><i class="cur-ring"></i></div>
+
+<!-- Прелоадер: Энсо, дорисовываемая прогрессом загрузки. -->
+<div id="preloader" role="status">
+  <div class="enso-box"><canvas id="enso"></canvas></div>
+  <p class="enso-pct" id="enso-pct">0%</p>
+  <p class="enso-note" id="preloader-note">Собираем миры из пустоты…</p>
+</div>
+
+<noscript>
+  <div class="noscript">
+    <p>PROTOGONOS — живой мир. Для пути нужен включённый JavaScript.</p>
+    <p>Автор: Коваш Олег · <a href="mailto:antonystoun314@gmail.com">antonystoun314@gmail.com</a></p>
+  </div>
+</noscript>
+
+<!-- Классические скрипты, порядок важен. Модулей нет намеренно:
+     по file:// браузер их блокирует, и путь начинался бы с пустоты. -->
+<script src="js/config.js"></script>
+<script src="js/geom-samurai.js"></script>
+<script src="js/sequence-store.js"></script>
+<script src="js/scroll-engine.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/atmosphere.js"></script>
+<script src="js/ui-controller.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
